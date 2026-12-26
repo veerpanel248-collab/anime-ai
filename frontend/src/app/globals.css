@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian text-slate-100 antialiased selection:bg-violet-500/40 selection:text-white;
+    background-image:
+      radial-gradient(ellipse 90% 50% at 50% -20%, rgba(124, 58, 237, 0.22), transparent 65%),
+      radial-gradient(ellipse 70% 40% at 90% 20%, rgba(37, 99, 235, 0.12), transparent 60%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-border/80 bg-surface/80 backdrop-blur-xl shadow-lg shadow-black/25;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-card/80 px-5 py-2.5 text-sm font-medium text-slate-100 transition duration-200 hover:border-violet-400/60 hover:bg-card active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full min-h-[44px] rounded-xl border border-border bg-obsidian/70 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/25;
+  }
+}
