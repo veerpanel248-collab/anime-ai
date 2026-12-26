@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Anime AI — Mobile Preview</title>
+<style>
+:root{--bg:#070811;--s:#0f1224;--b:#252b52;--t:#f1f5f9;--m:#94a3b8;--g:linear-gradient(135deg,#8b5cf6,#3b82f6,#06b6d4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse 80% 45% at 50% -15%,rgba(124,58,237,.28),transparent 65%),var(--bg);color:var(--t);min-height:100vh;padding-bottom:64px}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;background:rgba(7,8,17,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--b);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-x:auto;padding:12px 16px;max-width:960px;margin:0 auto}
+.brand{font-weight:800;white-space:nowrap}.gt{background:var(--g);-webkit-background-clip:text;color:transparent}
+.tabs{display:flex;gap:4px}.tab{background:0;border:0;color:var(--m);padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.on,.tab:hover{background:rgba(139,92,246,.2);color:#ddd6fe}
+.warn{margin:14px 0;padding:11px 14px;border-radius:12px;background:rgba(245,158,11,.12);border:1px solid rgba(251,191,36,.4);color:#fde68a;font-size:12px}
+.card{background:rgba(15,18,36,.88);border:1px solid var(--b);border-radius:16px;padding:18px;margin-top:12px}
+.pg{display:none}.pg.on{display:block}
+.btn{min-height:44px;border-radius:12px;border:0;padding:10px 18px;font-weight:700;cursor:pointer;font-size:14px}
+.bp{background:var(--g);color:#fff}.bs{background:#151933;border:1px solid var(--b);color:var(--t)}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:12px}
+.st{border:1px solid var(--b);border-radius:12px;padding:10px;background:var(--bg);text-align:left;color:var(--t);cursor:pointer}
+.st.on{border-color:#a78bfa;background:rgba(139,92,246,.16)}.sw{height:58px;border-radius:8px;margin-bottom:8px}
+video{width:100%;border-radius:12px;background:#000;max-height:360px}
+.cmp{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#000;border:1px solid var(--b);touch-action:none}
+.cmp img,.cmp video,.cmp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.clip{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 50% 0 0)}
+.bar{height:10px;border-radius:99px;background:#05060c;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:var(--g);transition:.3s}
+.stg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px;font-size:12px}
+.si{padding:9px;border-radius:10px;border:1px solid var(--b);color:var(--m)}.si.ok{border-color:#34d399;color:#a7f3d0}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--b);background:#070811;color:#fff;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">✦ Anime <span class="gt">AI</span></div><div class="tabs" id="tabs">
+<button class="tab on" onclick="go('home',this)">Home</button><button class="tab" onclick="go('upload',this)">Upload</button><button class="tab" onclick="go('styles',this)">Styles</button><button class="tab" onclick="go('proc',this)">Process</button><button class="tab" onclick="go('cmp',this)">Compare</button><button class="tab" onclick="go('dl',this)">Download</button><button class="tab" onclick="go('dash',this)">Dashboard</button><button class="tab" onclick="go('auth',this)">Auth</button>
+</div></div></header>
+<div class="wrap">
+<div class="warn"><b>⚠ Demo Preview (Not Real AI Conversion):</b> Browse all 8 mobile pages and test local video preview/trim/comparison here. Deploy <code>docker-compose.yml</code> with <code>FAL_KEY</code> or <code>REPLICATE_API_TOKEN</code> for real AI video-to-video + Real-ESRGAN 4K output.</div>
+<section id="home" class="pg on"><div class="card" style="text-align:center;padding:36px 16px"><h1 style="font-size:32px;line-height:1.15">Turn Any Video Into <span class="gt">Cinematic Anime</span></h1><p style="color:var(--m);margin:12px auto;max-width:520px;font-size:14px">10 anime styles, original audio sync, frame consistency, and Real-ESRGAN 4K upscaling — directly from your mobile browser.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn bp" onclick="go('upload')">Upload Video</button><button class="btn bs" onclick="go('styles')">10 Anime Styles</button></div></div><div class="g" id="hg"></div></section>
+<section id="upload" class="pg"><div class="card"><h2>Upload Video</h2><p style="color:var(--m);font-size:13px;margin:6px 0 12px">MP4, MOV, or WebM from your mobile gallery or computer (stays local in this preview).</p><input id="fi" type="file" accept="video/mp4,video/quicktime,video/webm"/><video id="pv" controls playsinline style="display:none;margin-top:12px"></video><p id="meta" style="font-size:12.5px;color:#cbd5e1;margin-top:10px"></p><button class="btn bp" style="margin-top:12px;width:100%" onclick="go('styles')">Next: Choose Style →</button></div></section>
+<section id="styles" class="pg"><div class="card"><h2>Choose Anime Style</h2><div class="g" id="sg"></div><textarea id="pr" rows="3" placeholder="Convert this video into a beautiful Japanese anime with detailed backgrounds, cinematic lighting, expressive eyes, and smooth animation."></textarea><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn bs" onclick="res='1080p';document.getElementById('rl').textContent='1080p Full HD (Free)'">1080p</button><button class="btn bs" onclick="res='2160p';document.getElementById('rl').textContent='2160p 4K UHD (Pro)'">4K UHD</button><span id="rl" style="align-self:center;font-size:12px;color:#c4b5fd">1080p Full HD (Free)</span></div><button class="btn bp" style="width:100%;margin-top:12px" onclick="runSim()">Run 9-Stage Demo Simulation</button></div></section>
+<section id="proc" class="pg"><div class="card"><h2>Processing Dashboard (Demo)</h2><div id="pct" style="font-size:32px;font-weight:800;margin-top:6px">0%</div><div class="bar"><div id="fill" class="fill"></div></div><div class="stg" id="stg"></div></div></section>
+<section id="cmp" class="pg"><div class="card"><h2>Before / After Comparison</h2><p style="font-size:12px;color:var(--m);margin:6px 0 10px">Drag slider to compare original vs CSS preview filter.</p><div class="cmp" id="cb"><div id="ca"></div><div class="clip" id="cl"><div id="co"></div></div></div><input id="rg" type="range" min="0" max="100" value="50" style="width:100%;margin-top:12px;accent-color:#8b5cf6"/></div></section>
+<section id="dl" class="pg"><div class="card"><h2>Download Options</h2><p style="font-size:13px;color:var(--m);margin:8px 0 14px">Real MP4 rendering runs on the FastAPI + FFmpeg backend in this repo.</p><div style="display:grid;gap:10px"><button class="btn bp" onclick="alert('Deploy docker-compose.yml to render and download MP4 with original audio.')">Download MP4 (With Audio)</button><button class="btn bs" onclick="alert('Deploy docker-compose.yml to download 1080p Full HD MP4.')">Download 1080p Full HD</button><button class="btn bs" onclick="alert('Deploy docker-compose.yml to download silent MP4.')">Download MP4 (No Audio)</button></div></div></section>
+<section id="dash" class="pg"><div class="card"><h2>User Dashboard</h2><p style="font-size:13px;color:var(--m);margin-top:6px">Free Plan: 100 credits · 5 jobs/month · 1080p max · 24h retention.<br>Premium ($29/mo): 2,000 credits · 120 jobs/mo · 4K UHD · 7-day retention.</p><div id="hj" style="margin-top:12px;font-size:13px;color:#cbd5e1"></div></div></section>
+<section id="auth" class="pg"><div class="card"><h2>Sign In / Register</h2><input type="email" placeholder="you@example.com"/><input type="password" placeholder="Password (8+ chars)"/><button class="btn bp" style="width:100%;margin-top:12px" onclick="alert('Full bcrypt + JWT authentication runs on FastAPI (/api/v1/auth).')">Continue</button></div></section>
+</div>
+<script>
+const S=[['japanese-anime','Japanese Anime','#7C3AED','#2563EB','contrast(1.2) saturate(1.5)'],['studio-ghibli','Studio Ghibli-Inspired','#10B981','#3B82F6','saturate(1.35) sepia(.15)'],['3d-anime','3D Anime','#6366F1','#06B6D4','contrast(1.3) saturate(1.3)'],['realistic-anime','Realistic Anime','#8B5CF6','#0EA5E9','contrast(1.18) saturate(1.15)'],['manga-style','Manga Style','#94A3B8','#475569','grayscale(1) contrast(1.65)'],['cartoon-anime','Cartoon Anime','#F59E0B','#8B5CF6','contrast(1.3) saturate(1.85)'],['cyberpunk-anime','Cyberpunk Anime','#EC4899','#06B6D4','contrast(1.35) hue-rotate(-24deg) saturate(1.8)'],['dark-anime','Dark Anime','#EF4444','#4C1D95','contrast(1.45) saturate(.7) brightness(.86)'],['watercolor-anime','Watercolor Anime','#38BDF8','#A78BFA','contrast(.92) saturate(1.25) brightness(1.1)'],['fantasy-anime','Fantasy Anime','#A855F7','#3B82F6','saturate(1.6) hue-rotate(12deg)']];
+const ST=['Uploading video','Extracting video frames','Analyzing video content','Applying anime transformation','Maintaining frame consistency','Restoring original audio','AI upscaling to selected resolution','Rendering final video','Download ready'];
+let cur=S[0],res='1080p',vurl=null,timer=null,jobs=JSON.parse(localStorage.getItem('aa_jobs')||'[]');
+function go(id,btn){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));if(btn)btn.classList.add('on');if(id==='cmp')drawCmp();if(id==='dash')drawDash();}
+function drawStyles(){['hg','sg'].forEach(k=>document.getElementById(k).innerHTML=S.map(s=>`<button class="st ${s[0]===cur[0]?'on':''}" onclick="cur=S.find(x=>x[0]==='${s[0]}');drawStyles();if('${k}'==='hg')go('styles')"><div class="sw" style="background:linear-gradient(135deg,${s[2]},${s[3]})"></div><b>${s[1]}</b></button>`).join(''));}
+document.getElementById('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);const v=document.getElementById('pv');v.src=vurl;v.style.display='block';v.onloadedmetadata=()=>document.getElementById('meta').textContent=`${f.name} • ${v.videoWidth}×${v.videoHeight} • ${v.duration.toFixed(1)}s • ${(f.size/1048576).toFixed(1)} MB`;};
+function drawSt(n){document.getElementById('stg').innerHTML=ST.map((t,i)=>`<div class="si ${i<n?'ok':''}">${i<n?'✓':i+1}. ${t}</div>`).join('');}
+function runSim(){clearInterval(timer);go('proc');let i=0;drawSt(0);timer=setInterval(()=>{i++;drawSt(i);const p=Math.round(i/9*100);document.getElementById('pct').textContent=p+'%';document.getElementById('fill').style.width=p+'%';if(i>=9){clearInterval(timer);jobs.unshift(`${cur[1]} · ${res} · Demo Preview`);localStorage.setItem('aa_jobs',JSON.stringify(jobs.slice(0,10)));}},450);}
+function svgBg(){return '<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="60%" stop-color="#4338ca"/><stop offset="100%" stop-color="#fb7185"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="480" cy="110" r="42" fill="#fef08a"/><path d="M0 240Q150 180 320 230T640 220V360H0Z" fill="#0f172a"/><text x="20" y="340" fill="#fff" opacity=".75" font-size="14">Upload a video to compare it live</text></svg>';}
+function drawCmp(){document.getElementById('co').innerHTML=vurl?`<video src="${vurl}" muted autoplay loop playsinline></video>`:svgBg();document.getElementById('ca').innerHTML=vurl?`<video src="${vurl}" muted autoplay loop playsinline style="filter:${cur[4]}"></video>`:`<div style="filter:${cur[4]};position:absolute;inset:0">${svgBg()}</div>`;}
+document.getElementById('rg').oninput=e=>document.getElementById('cl').style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`;
+function drawDash(){document.getElementById('hj').innerHTML=jobs.length?jobs.map(j=>'• '+j).join('<br>'):'No demo runs yet.';}
+drawStyles();drawSt(0);drawCmp();drawDash();
+</script>
+</body>
+</html>
